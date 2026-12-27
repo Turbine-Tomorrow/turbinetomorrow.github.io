@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services &amp; Solutions — Turbine Tomorrow</title>
+<meta name="description" content="How Turbine Tomorrow's work fits together: wind resource forecasting, the model families behind it, open dashboards, and the atmospheric science underneath.">
+
+<meta property="og:title" content="Services & Solutions — Turbine Tomorrow">
+<meta property="og:description" content="Wind resource forecasting, forecast model families, dashboards, and the atmospheric science underneath.">
+<meta property="og:image" content="assets/social-preview.png">
+<meta property="og:type" content="website">
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/favicon.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="Turbine Tomorrow home">
+      <img src="assets/logo-light.png" alt="Turbine Tomorrow">
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html" aria-current="page">Services &amp; Solutions</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+
+  <section class="section--tight section--paper page-header">
+    <div class="container">
+      <h1>Services &amp; Solutions</h1>
+      <p class="lede">Our work moves from atmospheric science to usable forecasts. Here&rsquo;s how the pieces fit together.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container measure">
+      <h2>Wind resource forecasting</h2>
+      <p style="margin-top:16px;">We forecast wind power generation across two timescales. Medium-range forecasts cover the next ten days and suit short-term grid scheduling. Subseasonal forecasts extend to five weeks out &mdash; useful for longer-horizon planning, where day-by-day weather forecasts lose their accuracy.</p>
+    </div>
+
+    <div class="container ladder">
+      <div class="ladder-track">
+        <div class="ladder-seg is-medium"><div class="tick"></div><span class="tick-label">Day 0</span></div>
+        <div class="ladder-seg is-medium"><div class="tick"></div><span class="tick-label">Day 2</span></div>
+        <div class="ladder-seg is-medium"><div class="tick"></div><span class="tick-label">Day 4</span></div>
+        <div class="ladder-seg is-medium"><div class="tick"></div><span class="tick-label">Day 6</span></div>
+        <div class="ladder-seg is-medium"><div class="tick"></div><span class="tick-label">Day 8</span></div>
+        <div class="ladder-seg is-medium"><div class="tick"></div><span class="tick-label">Day 10</span></div>
+        <div class="ladder-gap" aria-hidden="true">
+          <svg width="16" height="20" viewBox="0 0 16 20"><line x1="2" y1="20" x2="8" y2="0" stroke="var(--line)" stroke-width="2"/><line x1="10" y1="20" x2="16" y2="0" stroke="var(--line)" stroke-width="2"/></svg>
+        </div>
+        <div class="ladder-seg is-sub"><div class="tick"></div><span class="tick-label">Week 1</span></div>
+        <div class="ladder-seg is-sub"><div class="tick"></div><span class="tick-label">Week 2</span></div>
+        <div class="ladder-seg is-sub"><div class="tick"></div><span class="tick-label">Week 3</span></div>
+        <div class="ladder-seg is-sub"><div class="tick"></div><span class="tick-label">Week 4</span></div>
+        <div class="ladder-seg is-sub"><div class="tick"></div><span class="tick-label">Week 5</span></div>
+      </div>
+      <div class="ladder-legend">
+        <span><i class="sw-medium"></i>Medium-range</span>
+        <span><i class="sw-sub"></i>Subseasonal</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container">
+      <div class="work-block work-block--reverse" style="padding:0;">
+        <div class="work-text">
+          <h2 style="font-size:1.75rem;">Two kinds of forecast models</h2>
+          <p style="margin-top:14px;">We work with two families of models side by side. NWP&#8209;S2S models solve the physical equations of the atmosphere directly. AI&#8209;S2S models learn patterns from historical weather data instead. Comparing the two, lead time by lead time, is part of the research.</p>
+        </div>
+        <div class="work-figure">
+          <svg viewBox="0 0 240 160" width="100%" style="max-width:260px;" aria-hidden="true">
+            <circle cx="70" cy="80" r="52" fill="none" stroke="var(--navy-800)" stroke-width="2"/>
+            <circle cx="150" cy="80" r="52" fill="none" stroke="var(--teal-500)" stroke-width="2"/>
+            <text x="70" y="85" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="600" fill="var(--navy-800)">NWP</text>
+            <text x="150" y="85" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="600" fill="var(--teal-700)">AI</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="model-grid">
+        <div class="model-card">
+          <h4>NWP&#8209;S2S</h4>
+          <span class="model-sub">Physics-based models</span>
+          <ul>
+            <li>ECMWF <span class="range-tag">Medium-range &amp; subseasonal</span></li>
+            <li>UKMO <span class="range-tag">Medium-range &amp; subseasonal</span></li>
+            <li>CMA <span class="range-tag">Medium-range &amp; subseasonal</span></li>
+          </ul>
+        </div>
+        <div class="model-card is-ai">
+          <h4>AI&#8209;S2S</h4>
+          <span class="model-sub">Machine-learning models</span>
+          <ul>
+            <li>GraphCast <span class="range-tag">Medium-range</span></li>
+            <li>Aurora 1.5 <span class="range-tag">Medium-range</span></li>
+            <li>FuXi <span class="range-tag">Medium-range</span></li>
+            <li>FuXi&#8209;S2S <span class="range-tag">Subseasonal</span></li>
+            <li>ForecastNet <span class="range-tag">Subseasonal</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="work-block" style="padding:0;">
+        <div class="work-text">
+          <h2 style="font-size:1.75rem;">Dashboards &amp; open tools</h2>
+          <p style="margin-top:14px;">Forecast output becomes useful once it&rsquo;s visible. We build dashboards that show state-wise wind generation forecasts against actual output, model by model, so the differences between models are easy to see rather than buried in a spreadsheet.</p>
+        </div>
+        <div class="work-figure">
+          <div class="turbine-bars" aria-hidden="true">
+            <div class="bar bar--a" style="height:46%;"></div>
+            <div class="bar bar--b" style="height:72%;"></div>
+            <div class="bar bar--c" style="height:34%;"></div>
+            <div class="bar bar--d" style="height:88%;"></div>
+            <div class="bar bar--b" style="height:58%;"></div>
+            <div class="bar bar--a" style="height:76%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container measure">
+      <h2>Renewable energy meteorology</h2>
+      <p style="margin-top:16px;">The forecasting work sits on top of ongoing research into land&ndash;atmosphere interactions &mdash; how land use, land cover, and local weather systems shape the wind resource over time. This research is carried out within <a href="https://cas.iitd.ac.in/">IIT Delhi&rsquo;s Centre for Atmospheric Sciences</a>.</p>
+    </div>
+  </section>
+
+  <section class="section--tight section--navy">
+    <div class="container cta-band">
+      <h2>Want to know more, or work with us?</h2>
+      <a class="btn btn--solid" href="contact.html">Get in touch</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/logo-dark.png" alt="Turbine Tomorrow">
+        <p>A research project on wind-power forecasting, from medium-range to subseasonal lead times.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Site</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services &amp; Solutions</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Elsewhere</h4>
+          <ul class="footer-links">
+            <li>
+              <a class="gh-link" href="https://github.com/turbinetomorrow">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                GitHub
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Turbine Tomorrow.</p>
+      <p>Built by Rupanjan Banerjee. Advised by Prof. Somnath Baidya Roy.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
