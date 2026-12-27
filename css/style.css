@@ -115,7 +115,7 @@ img{ max-width: 100%; display: block; }
 }
 .section--navy .lede{ color: var(--ink-invert-soft); }
 
-.measure{ max-width: 62ch; }
+.measure > *{ max-width: 62ch; }
 
 /* ==========================================================================
    Buttons
@@ -259,7 +259,7 @@ img{ max-width: 100%; display: block; }
   font-weight: 700;
   margin-bottom: 22px;
 }
-.hero .lede{ margin-bottom: 36px; }
+.hero .lede{ margin-bottom: 36px; color: var(--ink-invert-soft); }
 
 .skyline{
   position: relative;
@@ -303,6 +303,7 @@ img{ max-width: 100%; display: block; }
   padding: 20px 20px 0 0;
   border-right: 1px solid var(--line);
 }
+.horizon-fact + .horizon-fact{ padding-left: 20px; }
 .horizon-fact:last-child{ border-right: none; padding-right: 0; }
 .horizon-fact .value{
   display: block;
@@ -378,7 +379,7 @@ img{ max-width: 100%; display: block; }
 .turbine-bars .bar--d{ background: var(--teal-700); }
 
 /* ==========================================================================
-   Team preview strip (home) + full team rows (team page)
+   Team rows (team page)
    ========================================================================== */
 .people-list{ list-style: none; margin: 0; padding: 0; }
 .person-row{
@@ -390,21 +391,6 @@ img{ max-width: 100%; display: block; }
 }
 .person-row + .person-row{ border-top: 1px solid var(--line); }
 
-.monogram{
-  width: 68px; height: 68px;
-  border-radius: 50%;
-  background: var(--navy-900);
-  border: 2px solid var(--teal-500);
-  color: var(--white);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.15rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
 .person-name{ font-size: 1.2rem; margin-bottom: 4px; }
 .person-title{
   color: var(--teal-700);
@@ -415,11 +401,8 @@ img{ max-width: 100%; display: block; }
 }
 .person-row p.person-bio{ max-width: 58ch; margin-bottom: 12px; color: var(--ink-soft); }
 
-.preview-strip .person-row{ padding: 24px 0; }
-.preview-strip .monogram{ width: 52px; height: 52px; font-size: 0.95rem; }
-
 /* ==========================================================================
-   Lead-time ladder (services page)
+   Lead-time ladder (about page)
    ========================================================================== */
 .ladder{
   margin-top: 48px;
@@ -485,7 +468,7 @@ img{ max-width: 100%; display: block; }
 .ladder-legend .sw-sub{ background: var(--navy-800); }
 
 /* ==========================================================================
-   Model family comparison (services page)
+   Model family comparison (about page)
    ========================================================================== */
 .model-grid{
   display: grid;
@@ -565,7 +548,7 @@ img{ max-width: 100%; display: block; }
 .cta-band h2{ font-size: 1.7rem; }
 
 /* ==========================================================================
-   Page header (services / team / contact)
+   Page header (about / team / contact)
    ========================================================================== */
 .page-header h1{ font-size: clamp(2.1rem, 1.7rem + 1.6vw, 3rem); margin-bottom: 18px; }
 
@@ -628,4 +611,137 @@ img{ max-width: 100%; display: block; }
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* ==========================================================================
+   Forecast explorer (home)
+   ========================================================================== */
+.fx{ scroll-margin-top: 76px; }
+.fx h2{ margin-bottom: 8px; }
+.fx h3{ font-size: 1.25rem; }
+.fx [hidden]{ display: none; }
+.fx fieldset{ border: 0; margin: 0; padding: 0; min-width: 0; }
+.fx-sample{ margin-top: 14px; font-size: 0.95rem; }
+.fx-sample strong{ color: var(--ink); }
+.fx-status{ margin-top: 32px; padding: 20px; background: var(--paper); border-radius: var(--radius); }
+.fx-sub{ font-size: 0.92rem; margin-top: 4px; }
+.fx-note{ font-size: 0.84rem; margin-top: 10px; }
+
+.fx-controls{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 36px;
+  margin-top: 32px;
+  padding: 24px;
+  background: var(--paper);
+  border-radius: var(--radius);
+}
+.fx-models{ display: flex; flex-wrap: wrap; gap: 20px 36px; flex-basis: 100%; }
+.fx-label{ display: block; padding: 0; margin-bottom: 8px; font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+.fx select{
+  font: inherit;
+  font-size: 0.96rem;
+  color: var(--ink);
+  height: 44px;
+  min-width: 200px;
+  padding: 0 38px 0 14px;
+  border: 1px solid #8A9BAB;
+  border-radius: 8px;
+  appearance: none;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%230E2A47' stroke-width='1.6' d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center / 12px 8px;
+}
+.fx-segments{ display: flex; border: 1px solid #8A9BAB; border-radius: 8px; background: var(--white); overflow: hidden; }
+.fx-segments label{ position: relative; cursor: pointer; }
+.fx-segments label + label{ border-left: 1px solid var(--line); }
+.fx-segments input{ position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.fx-segments label > span{
+  display: flex; align-items: center; justify-content: center;
+  height: 42px; min-width: 44px; padding: 0 16px;
+  font-size: 0.94rem; font-weight: 500; color: var(--ink); white-space: pre;
+}
+.fx-segments input:checked + span{ background: var(--navy-900); color: var(--white); }
+.fx-segments input:focus-visible + span{ outline: 2px solid var(--teal-500); outline-offset: -4px; border-radius: 8px; }
+.fx-fixed{ height: 44px; display: flex; align-items: center; font-size: 0.96rem; color: var(--ink); }
+
+.fx-toggles{ display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.fx-model{ display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-size: 0.95rem; color: var(--ink); cursor: pointer; }
+.fx-model input{ width: 18px; height: 18px; margin: 0; accent-color: var(--navy-900); }
+.fx-key{ display: inline-block; flex: none; width: 20px; height: 0; border-top: 3px solid currentColor; }
+.fx-key.is-dashed{ border-top-style: dashed; }
+
+.fx-main{ display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 48px; margin-top: 40px; }
+.fx-plot, .fx-accuracy{ min-width: 0; }
+.fx-legend{ display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0; font-size: 0.88rem; }
+.fx-legend span{ display: inline-flex; align-items: center; gap: 8px; }
+.fx-legend .is-actual{ color: var(--ink); font-weight: 600; }
+.fx-legend .is-actual .fx-key{ border-top-width: 4px; }
+.fx-legend .fx-key{ gap: 0; }
+.fx-canvas{ position: relative; height: 360px; }
+
+.fx-scroll{ overflow-x: auto; margin-top: 14px; }
+.fx-table{ width: 100%; border-collapse: collapse; font-size: 0.93rem; font-variant-numeric: tabular-nums; }
+.fx-table th, .fx-table td{ padding: 11px 0 11px 14px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.fx-table th:first-child{ text-align: left; padding-left: 0; }
+.fx-table thead th{ font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
+.fx-table abbr{ text-decoration: none; }
+.fx-table tbody th{ font-weight: 500; color: var(--ink); }
+.fx-table tbody td{ color: var(--ink); }
+.fx-table .fx-key{ margin-right: 10px; vertical-align: middle; }
+.fx-best{ margin-left: 8px; font-size: 0.82rem; font-weight: 600; color: var(--teal-700); }
+
+.fx-details{ margin-top: 24px; }
+.fx-details summary{ cursor: pointer; font-weight: 600; color: var(--teal-700); padding: 8px 0; width: fit-content; }
+
+.fx-all{ margin-top: 48px; }
+.fx-states{ list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.fx-state{
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 44px 170px;
+  gap: 20px;
+  align-items: center;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  text-align: left;
+  cursor: pointer;
+}
+.fx-state:hover{ background: var(--paper); }
+.fx-state[aria-pressed="true"]{ background: #E3F5F1; }
+.fx-state:focus-visible{ outline-offset: -2px; }
+.fx-state-name, .fx-state strong{ font-weight: 600; color: var(--ink); }
+.fx-state-share, .fx-state-figure{ text-align: right; font-variant-numeric: tabular-nums; }
+.fx-track{ position: relative; height: 12px; border-radius: 4px; background: var(--line); }
+.fx-fill{ position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--teal-500); }
+.fx-tick{ position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; background: var(--navy-900); box-shadow: 0 0 0 1px var(--white); }
+.fx-sw-fill{ width: 14px; height: 10px; border-radius: 3px; background: var(--teal-500); }
+.fx-sw-tick{ width: 3px; height: 14px; background: var(--navy-900); }
+
+@media (max-width: 960px){
+  .fx-main{ grid-template-columns: minmax(0, 1fr); gap: 36px; }
+}
+@media (max-width: 640px){
+  .fx-controls{ padding: 20px; gap: 20px; }
+  .fx-control, .fx select{ width: 100%; }
+  .fx-segments label{ flex: 1; }
+  .fx-segments label > span{ padding: 0 8px; }
+  #fxWeeks .fx-long{ display: none; }
+  .fx-canvas{ height: 300px; }
+  .fx-state{ grid-template-columns: minmax(0, 1fr) 160px; gap: 8px 12px; padding: 12px 8px; }
+  .fx-state-figure{ order: 1; }
+  .fx-track{ order: 2; }
+  .fx-state-share{ order: 3; }
+}
+
+/* ==========================================================================
+   Team portraits
+   ========================================================================== */
+.portrait{ width: 160px; height: 160px; border-radius: 50%; object-fit: cover; background: var(--paper); }
+@media (max-width: 640px){
+  .person-row{ grid-template-columns: 1fr; gap: 18px; }
+  .portrait{ width: 128px; height: 128px; }
 }

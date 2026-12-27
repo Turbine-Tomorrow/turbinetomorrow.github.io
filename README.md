@@ -29,21 +29,44 @@ No build step, bundler, or `gh-pages` branch is needed — GitHub Pages serves t
 ## File structure
 
 ```
-index.html          Home — hero, mission blurb, services teaser, team preview, contact CTA
-services.html        Services & Solutions — forecasting approach, model families, dashboards
-team.html            Team — full bios
-contact.html         Contact — verified links, no form wired up yet (see below)
-css/style.css        All styling (single stylesheet, no framework)
-js/main.js           Mobile nav toggle only — no other scripts, no build step
-assets/              Favicons, nav/footer logo lockups, social preview image
+index.html          Home: hero, forecast explorer, why forecasts matter, what we work on
+about.html          About: forecasting approach, model families, dashboards, the science
+team.html           Team: photos and bios
+contact.html        Contact: verified links, no form wired up yet (see below)
+css/style.css       All styling (single stylesheet, no framework)
+js/main.js          Mobile navigation
+js/forecast.js      Forecast explorer: reads the workbook, draws the chart and tables
+js/vendor/          Chart.js (charts) and SheetJS (reads Excel), bundled so no CDN is needed
+data/               TurbineTomorrow_SampleData.xlsx, the numbers behind the forecast explorer
+assets/             Favicons, logos, social preview image, team photos
 ```
 
-## Content you should review before making this public
+## Updating the forecast data
 
-- **Rupanjan Banerjee's bio** (`team.html`, and the preview on `index.html`) is a generic placeholder ("Developer & Researcher" / "builds the forecasting tools and dashboards"). Replace it with real wording whenever you're ready.
-- **Prof. Somnath Baidya Roy's title and research themes** were pulled from his public IIT Delhi faculty page and cross-checked by search — double-check the wording still matches how he'd want to be described before this goes live, since he hasn't reviewed it directly.
-- **No email address is shown anywhere on the site.** None was provided, and rather than invent one, the Contact page only links to verified channels (GitHub org, Rupanjan's site, Prof. Baidya Roy's faculty page + listed office phone). If you want an email on the page, add it directly in `contact.html`.
-- **The GitHub org link** assumes the org's handle is `turbinetomorrow` (`github.com/turbinetomorrow`). If the actual org slug differs, update the `href` values in the footer and Contact page (search the HTML files for `github.com/turbinetomorrow`).
+The home page reads `data/TurbineTomorrow_SampleData.xlsx` each time it loads. **The numbers in it now are synthetic.**
+
+1. Open the workbook and replace the values. Keep the sheet names and column headers as they are.
+   - `States`: state names and installed capacity
+   - `Models`: model names, type (NWP-S2S or AI-S2S), range (Both, Medium or Subseasonal) and line colour
+   - `MediumRange_Forecast`: day 0 to 10, one row per state, model and day
+   - `Subseasonal_Forecast`: week 1 to 5, one row per state, model, week and day
+2. Save it under the same file name, commit and push. No code changes are needed.
+3. Once the numbers are real, remove the "Sample data" line in `index.html` (search for `fx-sample`).
+
+## Previewing on your computer
+
+Browsers block a double-clicked page from reading the workbook, so run a small server in this folder:
+
+```
+python -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Content to check
+
+- **Bios and titles** in `team.html` come from Rupanjan's site and Prof. Baidya Roy's IIT Delhi faculty page, as do the photos.
+- **No email address** is shown on the site. Add one in `contact.html` if you want it.
 
 ## Enabling the contact form later
 

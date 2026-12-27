@@ -36,7 +36,7 @@
     </button>
     <ul class="nav-links">
       <li><a href="index.html" aria-current="page">Home</a></li>
-      <li><a href="services.html">Services &amp; Solutions</a></li>
+      <li><a href="about.html">About</a></li>
       <li><a href="team.html">Team</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
@@ -51,8 +51,8 @@
         <h1>Reading tomorrow&rsquo;s wind, today.</h1>
         <p class="lede">Turbine Tomorrow is a research project on wind-power forecasting &mdash; pairing numerical weather models with machine learning so wind energy planning can look further ahead, from the next ten days to the next five weeks.</p>
         <div class="btn-row">
-          <a class="btn btn--solid" href="services.html">See the research</a>
-          <a class="btn btn--outline" href="team.html">Meet the team</a>
+          <a class="btn btn--solid" href="#forecast">Explore the forecast</a>
+          <a class="btn btn--outline" href="about.html">About the project</a>
         </div>
       </div>
     </div>
@@ -81,6 +81,85 @@
         <use href="#tb-turbine" x="1300" y="170" width="56" height="77"/>
       </g>
     </svg>
+  </section>
+
+  <section class="section fx" id="forecast">
+    <div class="container">
+      <h2>Explore the forecast</h2>
+      <p class="lede">Pick a state, how far ahead to look, and which models to compare with what was actually generated.</p>
+      <p class="fx-sample"><strong>Sample data.</strong> These numbers are synthetic and show how the tool works. They are not real forecasts or observations.</p>
+
+      <p class="fx-status" id="fxStatus" role="status">Loading the forecast data&hellip;</p>
+
+      <div id="fxApp" hidden>
+        <div class="fx-controls">
+          <div class="fx-control">
+            <label class="fx-label" for="fxState">State</label>
+            <select id="fxState" autocomplete="off"></select>
+          </div>
+          <fieldset class="fx-control">
+            <legend class="fx-label">Range</legend>
+            <div class="fx-segments">
+              <label><input type="radio" name="fxRange" value="medium" checked><span>Medium range</span></label>
+              <label><input type="radio" name="fxRange" value="subseasonal"><span>Subseasonal</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="fx-control">
+            <legend class="fx-label">Lead time</legend>
+            <p class="fx-fixed" id="fxLeadFixed">0&ndash;10 days</p>
+            <div class="fx-segments" id="fxWeeks" hidden><label><input type="radio" name="fxWeek" value="1" checked><span><span class="fx-long">Week </span>1</span></label><label><input type="radio" name="fxWeek" value="2"><span><span class="fx-long">Week </span>2</span></label><label><input type="radio" name="fxWeek" value="3"><span><span class="fx-long">Week </span>3</span></label><label><input type="radio" name="fxWeek" value="4"><span><span class="fx-long">Week </span>4</span></label><label><input type="radio" name="fxWeek" value="5"><span><span class="fx-long">Week </span>5</span></label></div>
+          </fieldset>
+          <div class="fx-models" id="fxModels">
+            <fieldset class="fx-control">
+              <legend class="fx-label">NWP&#8209;S2S models</legend>
+              <div class="fx-toggles" id="fxNwp"></div>
+            </fieldset>
+            <fieldset class="fx-control">
+              <legend class="fx-label">AI&#8209;S2S models</legend>
+              <div class="fx-toggles" id="fxAi"></div>
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="fx-main">
+          <div class="fx-plot">
+            <h3 id="fxTitle" aria-live="polite"></h3>
+            <p class="fx-sub" id="fxSubtitle"></p>
+            <div class="fx-legend" id="fxLegend"></div>
+            <div class="fx-canvas"><canvas id="fxChart" role="img"></canvas></div>
+          </div>
+          <div class="fx-accuracy">
+            <h3>How close was each model?</h3>
+            <p class="fx-sub">Average miss over the days shown, smallest first.</p>
+            <p id="fxNoModels" hidden>Select at least one model to see its error.</p>
+            <div class="fx-scroll" id="fxAccuracyWrap">
+              <table class="fx-table">
+                <thead><tr><th scope="col">Model</th><th scope="col"><abbr title="Mean absolute error, in MW">MAE</abbr></th><th scope="col"><abbr title="Root mean square error, in MW">RMSE</abbr></th><th scope="col"><abbr title="Mean absolute percentage error">MAPE</abbr></th></tr></thead>
+                <tbody id="fxAccuracy"></tbody>
+              </table>
+              <p class="fx-note">MAE and RMSE are in MW.</p>
+            </div>
+          </div>
+        </div>
+
+        <details class="fx-details">
+          <summary>Show these numbers as a table</summary>
+          <div class="fx-scroll" tabindex="0" role="region" aria-label="Forecast values in MW">
+            <table class="fx-table"><thead><tr id="fxNumbersHead"></tr></thead><tbody id="fxNumbersBody"></tbody></table>
+          </div>
+        </details>
+
+        <div class="fx-all">
+          <h3>All states</h3>
+          <p class="fx-sub" id="fxStatesSummary"></p>
+          <div class="fx-legend">
+            <span><i class="fx-sw-fill"></i>Actual, as a share of installed capacity</span>
+            <span><i class="fx-sw-tick"></i>Average of the selected models</span>
+          </div>
+          <ul class="fx-states" id="fxStates"></ul>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="section section--paper">
@@ -160,30 +239,7 @@
         </div>
       </div>
 
-      <p style="margin-top:12px;"><a href="services.html" style="font-weight:600;">See how it fits together</a></p>
-    </div>
-  </section>
-
-  <section class="section section--paper preview-strip">
-    <div class="container">
-      <h2 style="margin-bottom:28px;">Who&rsquo;s behind it</h2>
-      <ul class="people-list">
-        <li class="person-row">
-          <div class="monogram">SBR</div>
-          <div>
-            <h3 class="person-name">Prof. Somnath Baidya Roy</h3>
-            <span class="person-title">Professor, Centre for Atmospheric Sciences, IIT Delhi</span>
-          </div>
-        </li>
-        <li class="person-row">
-          <div class="monogram">RB</div>
-          <div>
-            <h3 class="person-name">Rupanjan Banerjee</h3>
-            <span class="person-title">Developer &amp; Researcher</span>
-          </div>
-        </li>
-      </ul>
-      <p style="margin-top:8px;"><a href="team.html" style="font-weight:600;">Meet the full team</a></p>
+      <p style="margin-top:12px;"><a href="about.html" style="font-weight:600;">Read more about the project</a></p>
     </div>
   </section>
 
@@ -208,7 +264,7 @@
           <h4>Site</h4>
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
-            <li><a href="services.html">Services &amp; Solutions</a></li>
+            <li><a href="about.html">About</a></li>
             <li><a href="team.html">Team</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
@@ -234,5 +290,8 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/vendor/chart.umd.min.js"></script>
+<script src="js/vendor/xlsx.mini.min.js"></script>
+<script src="js/forecast.js"></script>
 </body>
 </html>
