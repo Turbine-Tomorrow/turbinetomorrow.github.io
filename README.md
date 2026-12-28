@@ -53,6 +53,10 @@ The home page reads `data/TurbineTomorrow_SampleData.xlsx` each time it loads. *
 2. Save it under the same file name, commit and push. No code changes are needed.
 3. Once the numbers are real, remove the "Sample data" line in `index.html` (search for `fx-sample`).
 
+## Page view counter
+
+The footer shows one total for the whole site, counted by the free [Abacus](https://abacus.jasoncameron.dev) service (no account needed). The code is at the end of `js/main.js`. Every page load on the published site adds one, including your own visits and refreshes; local previews don't count. The service deletes a counter that nobody has loaded for 6 months. If the site moves to another address, update `LIVE_HOST`.
+
 ## Previewing on your computer
 
 Browsers block a double-clicked page from reading the workbook, so run a small server in this folder:
